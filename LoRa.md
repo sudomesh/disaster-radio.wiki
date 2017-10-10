@@ -1,3 +1,9 @@
+## Transmission time calculation
+
+Someone put together a [nice google sheet calculator](https://docs.google.com/spreadsheets/d/1voGAtQAjC1qBmaVuP1ApNKs1ekgUjavHuVQIXyYSvNc/edit#gid=0) for airtime / time-on-air / transmission time.
+
+## Modulation scheme details
+
 The LoRa modulation scheme is closed and patented. I'm really hoping to have DisasterRadio v2 hardware using low bandwidth SDR instead of these chips. I know @papazoga is keen on working that. However, since no affordable transmit-capable SDR systems exist, for now these chips are our best bet at getting to prototype and v1.
 
 The good news is that LoRa has been reverse-engineered and implemented as a GNU Radio module: 
