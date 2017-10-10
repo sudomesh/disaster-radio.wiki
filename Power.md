@@ -98,6 +98,10 @@ Translated to Li-Ion battery capacity:
 2.232 Wh / 3.7 V = ~604 mAh (modem sleep)
 ```
 
+## Mapping pattern usage
+
+ToDo figure out how many bytes an average vector map tile takes up and how many are loaded during normal operation.
+
 # Solar input
 
 Taking Oakland, California as an example, the shortest day of the year gets 572 minutes of sunlight. This is in December which also has 14 days of average overcast days (coming in second after January which has 15). Performance of solar cells on overcast days is cited at between 10% to 20% depending on the source. We haven't tested our panels but let's assume 10%. (TODO It might even be lower since a smaller amount of sunlight will also be caught due to the lower angle of the sun in Winter, especially in an Urban environment). This gives us an optimistic minimum power collection capability per 24 hours of:
@@ -114,9 +118,21 @@ Let's say our system for storing and retrieving the power is 80% efficient on av
 
 This is just barely more than the `8035 J` that is our most optimistic estimate.
 
-## Mapping pattern usage
+# Solar li-ion charging
 
-ToDo figure out how many bytes an average vector map tile takes up and how many are loaded during normal operation.
+Some solutions we've thought about:
+
+* [Adafruit's charger](https://www.adafruit.com/product/390): Here are the [design notes](https://learn.adafruit.com/usb-dc-and-solar-lipoly-charger/design-notes)
+* [Sparkfun's charger](https://www.sparkfun.com/products/12885): Uses the [LT3652](https://cds.linear.com/docs/en/datasheet/3652fe.pdf) which costs ~$4.5 in large quantities ($6.5 in lower quantities)
+* This [CN3791](http://www.consonance-elec.com/pdf/datasheet/DSE-CN3791.pdf) cheap (< $1) chinese module: There's a [breakout available](https://www.aliexpress.com/item/1-Cell-Lithium-Battery-Charging-3-7V-4-2V-CN3791-MPPT-Solar-Panel-Regulator-Solar-Controllers/32823018765.html)
+* Simply use a microcontroller and design from scratch, maybe scale down [Elektra's Open MPPT charger](https://github.com/elektra42/freifunk-open-mppt): She gave [a talk on it](https://www.youtube.com/watch?v=NLP4MxQp8kk)
+* Other (cheaper) chips like the LT3652?
+
+The Adafruit is non-MPPT but in the design notes they have some decent reasoning for that. The CN3791 seems to not be available in bulk from western sources. Is it still in production? Where would we buy it bulk? Maybe check with [the company that made it](http://www.consonance-elec.com/).
+
+Using a fully open design that uses no specialized ICs would be pretty cool since it gives us more control, but it might take more effort, or constantly running another microcontroller might take too much power, or it might be more expensive. Or these might all be non-issues: We haven't looked deeply enough to really know.
+
+TODO research and test solutions
 
 # Overheating issue
 
