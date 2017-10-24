@@ -186,6 +186,6 @@ If we estimate an average voltage of 3.8 V during the discharge between 4.2 and 
 
 Of course in some situations the battery will stay close to fully charged, which might mean an average voltage closer to 4.0 V and a total loss closer to 14 %. In other situations the voltage might never climb above 3.6 V in a 24 hour period and thus the loss would be 0. 
 
-Another options is to use a buck converter. Small high-efficiency 3.3 V buck converters exist, such as the LM1117 which has an efficiency of 90-95%. This option might be better in some scenarios but might also be more expensive given the need for a few support components. A pin-compatible breakout is [available from Adafruit](https://www.adafruit.com/product/2745).
+Another options is to use a buck converter. Small high-efficiency 3.3 V buck converters exist, such as the [LM3671](http://www.ti.com/lit/ds/symlink/lm3671.pdf) which has an efficiency of 90-95%. This option might be better in some scenarios but might also be more expensive given the need for a few support components. A pin-compatible breakout is [available from Adafruit](https://www.adafruit.com/product/2745).
 
 TODO calculate price difference and efficiency difference between various solutions
