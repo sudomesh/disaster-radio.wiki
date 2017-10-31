@@ -1,5 +1,6 @@
 All are initial estimations, probably missing a component or two and haven't scoured for bulk prices on everything:
 * [ESP8266](https://www.aliexpress.com/item/10-sets-D1-Mini-Mini-nodemcu-4-m-bytes-moon-esp8266-WiFi-Internet-of-things-based/32770758142.html) - $2-4
+* [LoRa Transceiver](https://www.digikey.com/products/en/rf-if-and-rfid/rf-transceiver-modules/872?k=RFM95) - $7
 * [Custom PCB - ~180x120, 1 layer, 100ct](https://www.seeedstudio.com/fusion_pcb.html) - $6.50
 * [900MHz Directional WiFi Antenna 5dBi](https://www.ebay.com/itm/GSM-900MHZ-Omnidirectional-Wireless-Module-Antenna-SMA-Head-5DBI-19cm/281782888586) - $3
 * [Solar Panel - 6V, 3W, 120mAH](https://www.ebay.com/i/121104191012?chn=ps&dispItem=1) [another lead](https://www.tvc-mall.com/details/3w-6v-diy-monocrystalline-silicon-solar-panel-145mm-x-145mm-sku85020025a.html) - $5-6
@@ -8,4 +9,4 @@ OR
 * LTO battery? - NEED TO RESEARCH COSTS
 * [3.3V buck converter](https://www.adafruit.com/product/2745) - $5
 
-Total: ~$28
+Total: ~$35
