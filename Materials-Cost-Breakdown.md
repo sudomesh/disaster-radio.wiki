@@ -8,5 +8,6 @@ All are initial estimations, probably missing a component or two and haven't sco
 OR
 * LTO battery? - NEED TO RESEARCH COSTS
 * [3.3V buck converter](https://www.adafruit.com/product/2745) - $5
+* Enclosure - ~$5
 
-Total: ~$35
+Total: ~$40
