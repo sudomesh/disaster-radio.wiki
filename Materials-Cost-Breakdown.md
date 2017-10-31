@@ -8,4 +8,4 @@ OR
 * LTO battery? - NEED TO RESEARCH COSTS
 * [3.3V buck converter](https://www.adafruit.com/product/2745) - $5
 
-Total: ~$22
+Total: ~$28
