@@ -7,7 +7,7 @@ All are initial estimations, probably missing a component or two and haven't sco
 * [LiOn Battery](http://www.dx.com/p/ultrafire-18650-3-7v-3600mah-batteries-pair-50486) - 3.7V 3600mAh - $4
 OR
 * LTO battery? - NEED TO RESEARCH COSTS
-* Battery charging circuit: [CN3791](http://www.consonance-elec.com/pdf/datasheet/DSE-CN3791.pdf) + passive components - $1.50
+* Battery charging circuit: [CN3791](https://www.aliexpress.com/item/Free-Shipping-10pcs-lot-CN3791-single-lithium-battery-charge-management-patch-SSOP10-new-original/32554882437.html) + passive components - $1.50
 * [3.3V buck converter](https://www.adafruit.com/product/2745) - $5
 * Enclosure - ~$5
 
