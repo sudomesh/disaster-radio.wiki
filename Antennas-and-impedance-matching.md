@@ -4,6 +4,7 @@ Make sure you know the basics of electricity and Ohm's law. You can learn this f
 
 Watch the following videos:
 
+* [How antennas work](https://www.youtube.com/watch?v=oiBi9RbNBUY)
 * [Basic antenna info for LoRa](https://www.youtube.com/watch?v=J3PBL9oLPX8)
 * [Tweaking resonant frequency with a VNA for LoRa](https://www.youtube.com/watch?v=ZpKoLvqOWyc)
 * [Tutorial: Electrical impedance made easy part 1](https://www.youtube.com/watch?v=xyMH8wKK-Ag)
