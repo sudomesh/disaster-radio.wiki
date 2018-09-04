@@ -1,3 +1,16 @@
+# Getting up to speed
+
+Make sure you know the basics of electricity and Ohm's law. You can learn this from the first chapters of the book [Practical Electronics For Inventors](http://gen.lib.rus.ec/book/index.php?md5=F345AB047198C2CDA4EFB4AE92CF4B13).
+
+Watch the following videos:
+
+* [Basic antenna info for LoRa](https://www.youtube.com/watch?v=J3PBL9oLPX8)
+* [Tweaking resonant frequency with a VNA for LoRa](https://www.youtube.com/watch?v=ZpKoLvqOWyc)
+* [Tutorial: Electrical impedance made easy part 1](https://www.youtube.com/watch?v=xyMH8wKK-Ag)
+* [Tutorial: Electrical impedance made easy part 2](https://www.youtube.com/watch?v=tZBMfDvWF4U)
+
+Read the first page of chapter 2 on resonant circuits then chapter 4 on Impedance matching in the book [RF Circuit Design](http://gen.lib.rus.ec/book/index.php?md5=788E5A657430D42FBD27392E88CE6BDB). You might want to read chapter 3 on Filter Design as well as the rest of chapter 2.
+
 
 # VNAs and antenna analyzers
 
