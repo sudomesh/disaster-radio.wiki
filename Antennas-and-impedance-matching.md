@@ -7,6 +7,7 @@
 * Two ports (but only one port capable of transmitting)
 * $293 with calibration kit
 * Fully open source and open hardware!
+* [Website](https://xaxaxa-dev.com/xavna.cppsp)
 
 ## N1201SA
 
@@ -33,11 +34,12 @@ Plus version seems to be the same but in a metal case.
 * Two Ports
 * $490 from official website
 * Closed source with open API
+* [Website](https://pocketvna.com/)
 
 ## SARK-110
 
 * 0.1 to 230 MHz only (so not usable for us)
 * Integrated unit with display
 * $360 from seeed studio
-* [Website](http://www.sark110.com/)
 * SDK is open source but not sure what that covers
+* [Website](http://www.sark110.com/)
