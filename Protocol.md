@@ -8,76 +8,61 @@ LoRa refers to a proprietary modulation scheme developed by Semtech. For more in
 There are a few network stacks already being devleoped for LoRa-based networks,
 * [Things Network](https://github.com/thethingsnetwork) - star topology, mostly for sensor networks
 * [Reticulum](https://github.com/markqvist/Reticulum) - pre-alpha, may be capabale of ad-hoc style meshing, physical layer agnostic
-* 6LoWPAN (needs reference, link to doc) - IPv6 network stack for low power wireless personal area networks
+* [6LoWPAN](https://github.com/sudomesh/disaster-radio/blob/master/research/swry013.pdf) - IPv6 network stack for low power wireless personal area networks
+* [IEEE 802.15.4e](http://ieee802.org/15/pub/TG4e.html) - MAC amendement to IEEE standard for wireless personal area networks (WPANs)
 
-# Desired capabilities 
+## Desired capabilities 
 Implement a network stack for DANs that is capable of,
-* Communication between any two nodes on DAN via LoRa, without the need for a server or gateway.
-* Intelligent routing of packets on DAN, with loop-avoidance  
-* Minimal design that could be easily reimplenmented on many devices (e.g. Arduino microcontrollers, OpenWrt routers, Linux computers)
+* Communication between any two nodes on a DAN via LoRa, without the need for a server or gateway.
+* Intelligent routing of packets on a DAN, with loop-avoidance  
+* Minimal design that could be easily reimplemented on many devices (e.g. Arduino microcontrollers, OpenWrt routers, Linux computers)
 
-# Limitations
+## Challenges and limitations
 * LoRa packets can only be 256 bytes (according to the official documentation https://www.semtech.com/products/wireless-rf/lora-transceivers/SX1276). 
 * LoRa devices operate at 915 MHz, in North America. This is in the 33cm ISM band (902-928MHz), it does not require license to use and allows retransmission of packets and encryption of messages, https://www.itu.int/net/ITU-R/terrestrial/faq/index.html#g013.
 
-# Addressing
-There are two possible was of looking at addressing on a DAN.
+## Addressing
+There are two possible ways of looking at addressing on a DAN.
 
 1. single node addressing
 2. multicast addressing
 
-Single node addressing implies that messages are sent with a single destination address, to begin we will use the disaster radio nodes MAC address. 
+Single node addressing implies that messages are sent with a single destination address, to begin we will use the MAC address of the nodes WiFi interface as its address. 
 This should be uniquie across the network. We plan to implement encryption eventually, so nodes (or users) may be identified by a public key.
 
 Multicast addressing implies that messages are sent with multiple destinations, these destinations will have a shared multicast address,
 that will look like a MAC address. Essentially, nodes could subscribe to a channel by accepting messages for a specific address. This may assume prior knowledge of a multicast feed, though we may choose to implement some form of discovery eventually.
 
-# Routing 
-Currently, devices on a disaster radio network only have a single radio tranciever (though we plan on adding another). This means that every routing decision comes down to a single question,
-Should the node retransmit a message or not? This decision is based on a few of conditions.
+## Packet Structure
+Semetech's specifications for LoRa tranceivers include a header (set explicit or implicit). When set in explicit mode, a header will be sent that contains the payload's length, coding rate, and the presence of a CRC, (link to RFM doc) https://revspace.nl/DecodingLora  
+This should mean we do not need to implement these features in our header, though it may be prefereable to handle them on our own eventually.  
 
-# Routing Table
-Each nodes routing table consists of the addresses that can be reached through that node, the number of hops to each address, and the quality of the link.
+Currently, we are using an explicit header, the payload is divided as follows,  
 
+1 byte TTL | 6 bytes source address | 6 bytes destination address | 1 byte sequence number | 1 byte type of message | 240 bytes data   
 
-**below are old notes regarding early ideas of a disaster radio protocol**
+TTL - time to live, number of hops allowed before message is discarded by a node  
+source address - MAC (or MAC-like) address of node that originated the message  
+destination address - MAC (or MAC-like) address of intended destination node   
+sequence number - utility byte reserved for services or applications (e.g. handle larger data, perform error checking, generate metrics)  
+type of message - utility byte describes content of payload and intended service or application (e.g. chat, maps, routing, etc)  
+data - content of message to be interpreted by application layer  
 
-This page describes the way disaster radio publish messages.
+An optional CRC may be included at the end of the payload (it's unclear how or when this is checked).
 
-# Definitions 
+## Routing 
+Devices on a DAN are assumed to only have a single radio transceiver (though we plan on adding support for two). This means that every routing decision comes down to a single question,
+Should the node retransmit a message or not? This decision is based on a few of conditions,
 
-1. disaster feeds are a tuple of (id, public key).
-2. disaster node is publicly identified by id, public key
+1. Is the destination address in the node's routing table?
+2. Is the quality of the link adequate?
+3. Is there another node with a better quality link already transmitting?
 
+## Routing Table
+A routing table entry on a disaster radio node looks like,  
+6 bytes destination address |  6 byte next hop address | 1 byte hops from destination address | 1 byte quality of link  
 
-# Header
-7 bits protocol version | 33 bits CRC32 | 64 bytes signature | 128 bits disaster relay node id | 128 bits feed id | 2 bytes hop count | 1 bytes data encoder
-
-total header size 104 bytes 
-
-Leaves 256 - 104 = 152 bytes to play with. 140 bytes + 12 bytes data header. 
-
-# Data Header
-1 byte data header version | 1 byte message type | 10 empty
-
-12 bytes
-
-# Sequence 
-
-## Announce
-1. node start and announces (message type, in data header) public key (<= 140 bytes) signature  
-2. other node receives the announce message, puts the feed (id, public key) into a lookup table
-
-## Subscribe
-1. at some point, node A learns about feed X (e.g. from connecting client)
-2. node A sends subscribe message (message type), id of feed X, id of source node A 
-3. all nodes that relay the subscribe message, save triple (node A id, feed X id, minimum hop count), increment hop count, broadcast message
-
-## Unsubscribe
-1. node A send unsubscribe message
-2. all nodes that relay the unsubscribe message, delete triple with (node A id, feed X id, hop count)
- 
-## Publish to feed
-1. node A published message "hi" to feed X by creating a message and broadcasting it
-2. all nodes that relay the message, update hop count in triple (node A id, feed X id) 
-3. (todo add description) 
+destination address - MAC (or MAC-like) address of end point of route   
+next hop address - MAC (or MAC-like) address through which end point maybe reached   
+hops from destination address - number of hops from end point  
+quality of link - a metric based on the last received message from node   
