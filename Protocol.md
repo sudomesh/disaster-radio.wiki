@@ -11,6 +11,7 @@ There are a few network stacks already being devleoped for LoRa-based networks,
 * [6LoWPAN](https://github.com/sudomesh/disaster-radio/blob/master/research/swry013.pdf) - IPv6 network stack for low power wireless personal area networks
 * [IEEE 802.15.4e](http://ieee802.org/15/pub/TG4e.html) - MAC amendement to IEEE standard for wireless personal area networks (WPANs)
 
+# DAN stack
 ## Desired capabilities 
 Implement a network stack for DANs that is capable of,
 * Communication between any two nodes on a DAN via LoRa, without the need for a server or gateway.
@@ -18,7 +19,7 @@ Implement a network stack for DANs that is capable of,
 * Minimal design that could be easily reimplemented on many devices (e.g. Arduino microcontrollers, OpenWrt routers, Linux computers)
 
 ## Challenges and limitations
-* LoRa packets can only be 256 bytes (according to the official documentation https://www.semtech.com/products/wireless-rf/lora-transceivers/SX1276). 
+* LoRa packets can only be 256 bytes (due to FIFO buffer size, see official documentation https://www.semtech.com/products/wireless-rf/lora-transceivers/SX1276). 
 * LoRa devices operate at 915 MHz, in North America. This is in the 33cm ISM band (902-928MHz), it does not require license to use and allows retransmission of packets and encryption of messages, https://www.itu.int/net/ITU-R/terrestrial/faq/index.html#g013.
 
 ## Addressing
@@ -39,24 +40,29 @@ This should mean we do not need to implement these features in our header, thoug
 
 Currently, we are using an explicit header, the payload is divided as follows,  
 
-1 byte TTL | 6 bytes source address | 6 bytes destination address | 1 byte sequence number | 1 byte type of message | 240 bytes data   
+Byte 1 | Byte 2 - 8 | Byte 9 - 13 | Byte 14 - 17 | Byte 18 - 22 | Byte 23 | Byte 24 | Byte 25 - 256
+-------|------------|-------------|--------------|--------------|---------|---------|---------------
+TTL    | src address | dest address | src client ID | dest client ID | sequence number | type of message | data
 
 TTL - time to live, number of hops allowed before message is discarded by a node  
 source address - MAC (or MAC-like) address of node that originated the message  
 destination address - MAC (or MAC-like) address of intended destination node   
+source client ID - a unique identifier of web socket client or the system (last 4 bytes of MAC?)
+destination client ID - a unique identifier of intended recipient (0xFF for any recipient).
 sequence number - utility byte reserved for services or applications (e.g. handle larger data, perform error checking, generate metrics)  
 type of message - utility byte describes content of payload and intended service or application (e.g. chat, maps, routing, etc)  
 data - content of message to be interpreted by application layer  
 
 An optional CRC may be included at the end of the payload (it's unclear how or when this is checked).
 
-## Routing 
+# Routing 
 Devices on a DAN are assumed to only have a single radio transceiver (though we plan on adding support for two). This means that every routing decision comes down to a single question,
 Should the node retransmit a message or not? This decision is based on a few of conditions,
 
 1. Is the destination address in the node's routing table?
-2. Is the quality of the link adequate?
-3. Is there another node with a better quality link already transmitting?
+2. Is the quality of the link adequate (tunable cutoff)?
+3. Has the packet exceed it's time to live?
+4. Has the node exceeded it's duty cycle (transmitted too much)?
 
 ## Routing Table
 A routing table entry on a disaster radio node looks like,  
@@ -65,4 +71,7 @@ A routing table entry on a disaster radio node looks like,
 destination address - MAC (or MAC-like) address of end point of route   
 next hop address - MAC (or MAC-like) address through which end point maybe reached   
 hops from destination address - number of hops from end point  
-quality of link - a metric based on the last received message from node   
+quality of link - a metric based on RSSI, SNR, packet loss of recent messages  
+
+## Routing metrics
+In order to avoid over using air space (exceeding duty cycle), the routing protocol should be (at least partially) built into normal packet structure. This way every packet can be used to update the routing table and route metrics. If a node reaches a timeout period, based on acceptable duty cycle, without transmitting it should transmit a "hello, I'm alive" packet, so other nodes do not drop it from their routing table.
