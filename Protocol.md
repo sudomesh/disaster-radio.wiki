@@ -143,7 +143,7 @@ Every so often (maybe after a change in the network, or on set intervals) a node
 
 Byte 15 to 20             |    Byte 21               | Byte 22                |... | Byte n * 8 to (n * 8)+5  |    Byte (n * 8)+6        | Byte (n * 8)+7     
 --------------------------|--------------------------|------------------------|----|--------------------------|--------------------------|---------------------
-routeTable[0].destination | routeTable[0].distance   | routeTable[0].  metric |    |routeTable[n].destination | routeTable[0].distance   | routeTable[0].metric   
+routeTable[0].destination | routeTable[0].distance   | routeTable[0].  metric |    |routeTable[n].destination | routeTable[n].distance   | routeTable[n].metric   
 
 On reception by a neighboring node, this data is parsed, the distance values are incremented to reflect the hop by which the routes were received, and the routes contained are compared against all exisiting routes in the node's routing table. After compairsion, the node either, adds the route to its table, updates an existing route with a new metric or better nextHop, or drops the route and does nothing because it already has a better route or the route refers to the nodes local address.
 
@@ -198,7 +198,12 @@ Given the physical constraints of LoRa modulation, a DAN converges relatively sl
 Similar to the TCP/IP mesh networking protocol [Babel](https://www.irif.fr/~jch/software/babel/), a disaster radio node can be said to know the address of every node on the network, but does not know the entire topology of the network. This reduces the memory required to maintain a routing table and the time needed for convergence.
 
 # Routed Packets
-After entering a forwarding state (ideally once the network has converged), routed packets can be formed with the following packet structure,
+After entering a forwarding state (ideally once the network has converged), routed packets can be formed by adding a nextHop address after the standard header. A routed message packet is formed like so,   
 
+Byte 15 to 20             |    Byte 21 - 256                
+--------------------------|------------------
+routeTable[entry].nextHop |   message      
 
+The originating node checks their routing table and finds `entry` which matches the packet's `destination` and then appends the corresponding `nextHop` to the header, followed by the content of the message.  
 
+When this packet is received by neighboring nodes, they check if the nextHop specified matches their local address. If it does not match, the packet is dropped. If the nextHop does match their local address, they check their routing table to find the nextHop for the packet and replace their local address in the original packet with the nextHop from their routing table. The message is then pushed on to buffer and queued to be transmitted.  
