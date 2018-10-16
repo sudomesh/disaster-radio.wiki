@@ -2,12 +2,13 @@
 A disaster area network (DAN) is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the Layer 2 protocol developed for use on DANs.
  
 # Outline:
-* Existing Work 
-* Goals, challenges, assumptions 
-* Addressing
-* Packet Structure
-* Routing
-* Node States
+* [Existing Work](https://github.com/sudomesh/disaster-radio/wiki/Protocol#existing-work)
+* [Goals, Challenges, Assumptions](https://github.com/sudomesh/disaster-radio/wiki/Protocol#goals-challenges-assumptions)
+* [Addressing](https://github.com/sudomesh/disaster-radio/wiki/Protocol#addressing)
+* [Packet Structure](https://github.com/sudomesh/disaster-radio/wiki/Protocol#packet-structure)
+* [Routing](https://github.com/sudomesh/disaster-radio/wiki/Protocol#routing)
+* [Node States](https://github.com/sudomesh/disaster-radio/wiki/Protocol#node-states)
+* [Routed Packets](https://github.com/sudomesh/disaster-radio/wiki/Protocol#routed-packets)
 
 # Existing Work
 A DAN is heavily reliant on existing LoRa technology and development. 
@@ -193,14 +194,25 @@ Routing table example:
 In the forwarding state, a node has discovered enough neighbors and learned enough about the network to be considered a good route by some number of (at least one) neighboring node(s). This should be consider the normal operating state of a disaster radio node, as it can now be used to send addressed message and retransmit messages addressed to nodes for which it has routes.
 
 ## Convergence 
-Given the physical constraints of LoRa modulation, a DAN converges relatively slowly (approx. on order of 1 minute for every 6 hops and perhaps longer under non-ideal conditions). Attempting to increase the convergence time can result in high packet loss or, on a physical network, RF interference from neighboring nodes. For convergence to occur, a route must be relayed from one end of the network to the other. At a ~10s transmission intervals, routes may take more than a minute to traverse a 6 hop wide network.  
+In a DAN, convergence implies that every node has a route to every other node in the network.  
 
-Similar to the TCP/IP mesh networking protocol [Babel](https://www.irif.fr/~jch/software/babel/), a disaster radio node can be said to know the address of every node on the network, but does not know the entire topology of the network. This reduces the memory required to maintain a routing table and the time needed for convergence.
+Similar to the [Babel](https://www.irif.fr/~jch/software/babel/), a TCP/IP mesh networking protocol, a node in a DAN can be said to know the address of every node in the network and the nextHop to reach that address, but it does not know the entire topology of the network. This reduces the memory required to maintain a routing table and the time needed for convergence.
+
+Given the physical constraints of LoRa modulation, a DAN converges relatively slowly (approx. on order of 1 minute for every 6 hops and perhaps longer under non-ideal conditions). Attempting to increase the convergence time can result in high packet loss or, on a physical network, RF interference from neighboring nodes. For convergence to occur, a route must be relayed from one end of the network to the other. At a ~10s transmission intervals, routes may take more than a minute to traverse a 6 hop wide network.  
+The ideal convergence time for a DAN can be calculated as follows,
+```
+convergence(n) = (time to transmit one message + delay between sending subsequent messages) * (network width) * 2
+```
+For example, in a 15 node network, assuming a network width of 7 hops, a message delay of 10s, and an approximate transmit time of 200ms,
+```
+converegence(15) = (0.2 + 10) * (7) * 2 = 142.8s
+
+```
 
 # Routed Packets
 After entering a forwarding state (ideally once the network has converged), routed packets can be formed by adding a nextHop address after the standard header. A routed message packet is formed like so,   
 
-Byte 15 to 20             |    Byte 21 - 256                
+Byte 16 to 21             |    Byte 22 - 256                
 --------------------------|------------------
 routeTable[entry].nextHop |   message      
 
