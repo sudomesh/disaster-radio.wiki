@@ -1,4 +1,4 @@
-# Disaster Area Network
+# LoRa Layer 2 Disaster Area Network
 A disaster area network (DAN) is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the Layer 2 protocol developed for use on DANs.
  
 # Outline:
