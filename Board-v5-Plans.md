@@ -27,7 +27,6 @@
 
 * Questions for Nico
     * How many to take around? 10~20: 4 units would be ok. 3+1 if one has solar.
-    * 
 
 ---
 
