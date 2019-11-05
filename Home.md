@@ -1,5 +1,14 @@
 Welcome to the DisasterRadio git wiki!
 
+Current goals:
+- [x] Compile firmware on an ESP32 dev board 
+- [ ] Send LoRa message between two ESP32 dev boards
+- [ ] Rewrite routing protocol as daemon that is portable between simulator, ESP8266, and ESP32.
+- [ ] Design, develop interactive shell to access over serial (and wifi? telnet? ssh?)
+- [ ] Merge ESP32 code into master branch (maybe requires a build script with args?)
+- [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
+- [ ] Test SD card on ESP32, revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
+
 Here are some pages:
 
 * [[Power]]: Power consumption, solar power, batteries, etc.
