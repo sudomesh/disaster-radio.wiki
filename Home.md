@@ -2,6 +2,7 @@ Welcome to the DisasterRadio git wiki!
 
 Current goals:
 - [x] Compile firmware on an ESP32 dev board 
+- [ ] Sync up ESP32 branch with master
 - [ ] Send LoRa message between two ESP32 dev boards
 - [ ] Rewrite routing protocol as daemon that is portable between simulator, ESP8266, and ESP32.
 - [ ] Design, develop interactive shell to access over serial (and wifi? telnet? ssh?)
