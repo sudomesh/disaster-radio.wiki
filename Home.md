@@ -4,7 +4,7 @@ Current goals:
 - [x] Compile firmware on an ESP32 dev board 
 - [x] Sync up ESP32 branch with master (was already pretty well synced)
 - [x] Send LoRa message between two ESP32 dev boards (works on LILY TTGO dev boards)
-- [x] Rewrite routing protocol as library that is portable between simulator, ESP8266, and ESP32. (Completed as a new repo, [LoRaLayer2](https://github.com/sudomesh/LoRaLayer2)
+- [x] Rewrite routing protocol as library that is portable between simulator, ESP8266, and ESP32. (Completed as a new repo, [LoRaLayer2](https://github.com/sudomesh/LoRaLayer2))
 - [ ] Design, develop interactive shell to access over serial (and wifi? telnet? ssh?)
 - [ ] Merge ESP32 code into master branch (maybe requires a build script with args?)
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
