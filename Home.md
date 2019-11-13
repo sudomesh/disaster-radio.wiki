@@ -9,7 +9,8 @@ Current goals:
 - [ ] Merge ESP32 code into master branch (maybe requires a build script with args?)
 - [ ] Write up API doc for LoRaLayer2/Layer1
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
-- [ ] Test SD card on ESP32, revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
+- [x] Test SD card on ESP32 (working! moved SD card code to new repo, [AsyncSDServer](https://github.com/paidforby/AsyncSDServer))
+- [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
 
 Here are some pages:
 
