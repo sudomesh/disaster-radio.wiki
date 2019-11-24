@@ -1,7 +1,7 @@
 Welcome to the DisasterRadio git wiki!
 
 Current goals:
-- [x] Compile firmware on an ESP32 dev board 
+- [x] Compile firmware for an ESP32 dev board 
 - [x] Sync up ESP32 branch with master (was already pretty well synced)
 - [x] Send LoRa message between two ESP32 dev boards (works on LILY TTGO dev boards)
 - [x] Rewrite routing protocol as library that is portable between simulator, ESP8266, and ESP32. (Completed as a new repo, [LoRaLayer2](https://github.com/sudomesh/LoRaLayer2))
@@ -11,6 +11,9 @@ Current goals:
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
 - [x] Test SD card on ESP32 (working! moved SD card code to new repo, [AsyncSDServer](https://github.com/paidforby/AsyncSDServer))
 - [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
+- [ ] test/implement routing protocol on real hardware
+- [ ] write logic for routed messages
+- [ ] release LoRaLayer2 as arduino library
 
 Here are some pages:
 
