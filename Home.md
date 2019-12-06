@@ -11,7 +11,7 @@ Current goals:
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
 - [x] Test SD card on ESP32 (working! moved SD card code to new repo, [AsyncSDServer](https://github.com/paidforby/AsyncSDServer))
 - [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
-- [x] implement routing protocol on real hardware (daemon now properly implemented, still need to test more thoroughly)
+- [x] implement routing protocol on real hardware (routing has been daemonized, still need to test thoroughly)
 - [ ] write logic for routed messages
 - [ ] release LoRaLayer2 as arduino library
 
