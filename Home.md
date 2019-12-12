@@ -8,12 +8,14 @@ Current goals:
 - [x] Design, develop interactive shell to access over serial (console has basic functionality as of [71c46e27](https://github.com/sudomesh/disaster-radio/commit/71c46e2718a3cb5f905ab394c01764056f4fc9b8)) (and ssh? this is possible https://github.com/hopkinskong/esp32-ssh-server)
 - [x] Merge ESP32 code into master branch (created new dirs, added arg to fetch deps, see [PR #29](https://github.com/sudomesh/disaster-radio/pull/29))
 - [x] Write up API doc for LoRaLayer2/Layer1 (first pass in LoRaLayer2 readme needs improvement)
-- [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
 - [x] Test SD card on ESP32 (working! moved SD card code to new repo, [AsyncSDServer](https://github.com/paidforby/AsyncSDServer))
-- [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
 - [x] implement routing protocol on real hardware (routing has been daemonized, still need to test thoroughly)
-- [ ] write logic for routed messages
-- [ ] release LoRaLayer2 as arduino library
+- [X] release LoRaLayer2 as arduino library (should be available to install in Arduino IDE)
+- [ ] write/refactor logic for routed messages
+- [ ] Update, improve basic example for LoRaLayer2
+- [ ] Create automated builds of LoRaLayer2 with TravisCI
+- [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
+- [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
 
 Here are some pages:
 
