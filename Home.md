@@ -13,6 +13,7 @@ Current goals:
 - [X] release LoRaLayer2 as arduino library (should be available to install in Arduino IDE)
 - [ ] write/refactor logic for routed messages
 - [ ] Update, improve basic example for LoRaLayer2
+- [ ] write websocket interface as library, or at least separate c file
 - [ ] Create automated builds of LoRaLayer2 with TravisCI
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
 - [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
