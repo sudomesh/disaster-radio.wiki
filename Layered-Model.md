@@ -1,9 +1,9 @@
 # Layered Model
 To conceptualize the disaster radio firmware, we created a layered model based largely on the OSI model used in teaching classical computer networking. 
 
-Layer 1  -  Layer 2 -  Layer 3  -  Layer 4
-raw data ->  packet -> datagram -> message
-raw data <-  packet <- datagram <- message
+Layer 1  -  Layer 2 -  Layer 3  -  Layer 4  
+raw data ->  packet -> datagram -> message  
+raw data <-  packet <- datagram <- message  
 
 ## Layer 1
 LoRa (or simulated LoRa) physical layer, This is interfaced by the LoRa transceiver developed by Semtech, which handles the physical modulation and encoding of radio waves. In our code, we interface with the transceiver through the arduino-LoRa library, which is further abstracted by Layer1_LoRa (which exists mostly to allow the Layer 2 code to be tested in our simulator)
@@ -45,9 +45,9 @@ Message id - a global counter of datagrams sent by the node, used for simple err
 Destination port - the client for which the datagram is intended (what if there should be multiple intended clients?)
 Unlike UDP there is no need for a source port since there is no concept of servers and clients in a disaster radio network, only peers. We have no planned support for TCP-like connections.
 
-Layer 3 receives datagrams from Layer 2, interprets datagram header, determines if a certain client is the intended recipent using the destination port, and sends the datagram to Layer 4
+Layer 3 receives datagrams from Layer 2, interprets datagram header, determines if a certain client is the intended recipent using the destination port, and sends the datagram to Layer 4  
+
+Layer 3 receives messages from Layer 4 along with information about the destination address and port, using this creates a datagram that is sent to Layer 2  
 
 ## Layer 4
 The application layer. Can be anything from a Serial console to a WebSocket application to a BLE-connected Android application. Takes 
-
-Layer 3 receives messages from Layer 4 along with information about the destination address and port, using this creates a datagram that is sent to Layer 2
