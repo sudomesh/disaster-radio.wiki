@@ -33,6 +33,7 @@ Layer 1 receives packets from Layer2 and sends raw data to the LoRa transceiver,
 ## Layer 2
 The routing layer. This is the LoRaLayer2 code which creates an ad-hoc packet switching network of nodes. Detailed information on the packet structure and routing protocol used by this layer can be found in the Protocol documentation https://github.com/sudomesh/disaster-radio/wiki/Protocol
 
+```
 struct Packet {
     uint8_t ttl;
     uint8_t totalLength;
@@ -42,6 +43,7 @@ struct Packet {
     uint8_t type; //replace with one bit flag to signify a routing table packet?
     uint8_t datagram[240];
 };
+```
 
 Layer 2 receives packets from Layer 1, interprets the header, and either forwards the packet by sending the packet back down to Layer 1 or it sends the packet to Layer 3 to be consumed by a service/application.
 
@@ -51,11 +53,13 @@ Layer 2 receives datagrams from Layer 3 along with information at about the dest
 ## Layer 3
 The transport layer. This has some similarities to UDP. It made up of what we have typically referred to as the "firmware." That is, an arduino sketch that joins any number of clients/services and allows them to communicate, e.g. it allows a telnet session to send a message over the LoRa transceiver.
 
+```
 struct Datagram {
     uint8_t destination[ADDR_LENGTH]; // all zeros for loopback, all Fs for broadcast
     uint8_t type; // similar function to UDP port number
     uint8_t message[233];
 };
+```
 
 Layer 3 receives datagrams from Layer 2, interprets datagram header, determines if a certain client is the intended recipent using the destination port, and sends the datagram to Layer 4  
 
