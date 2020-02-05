@@ -33,21 +33,33 @@ Layer 1 receives packets from Layer2 and sends raw data to the LoRa transceiver,
 ## Layer 2
 The routing layer. This is the LoRaLayer2 code which creates an ad-hoc packet switching network of nodes. Detailed information on the packet structure and routing protocol used by this layer can be found in the Protocol documentation https://github.com/sudomesh/disaster-radio/wiki/Protocol
 
+struct Packet {
+    uint8_t ttl;
+    uint8_t totalLength;
+    uint8_t source[ADDR_LENGTH];
+    uint8_t nextHop[ADDR_LENGTH];
+    uint8_t sequence;
+    uint8_t type; //replace with one bit flag to signify a routing table packet?
+    uint8_t datagram[240];
+};
+
 Layer 2 receives packets from Layer 1, interprets the header, and either forwards the packet by sending the packet back down to Layer 1 or it sends the packet to Layer 3 to be consumed by a service/application.
 
 Layer 2 receives datagrams from Layer 3 along with information at about the destination address, appends a header to the front, creating a packet, and sends that packet to Layer 1.
 
 
 ## Layer 3
-The transport layer. This has some similarities to UDP. It made up of what we have typically referred to as the "firmware." That is, an arduino sketch that joins any number of clients/services and allows them to communicate, e.g. it allows a telnet session to transmit data over the LoRa message
+The transport layer. This has some similarities to UDP. It made up of what we have typically referred to as the "firmware." That is, an arduino sketch that joins any number of clients/services and allows them to communicate, e.g. it allows a telnet session to send a message over the LoRa transceiver.
 
-Message id - a global counter of datagrams sent by the node, used for simple error checking
-Destination port - the client for which the datagram is intended (what if there should be multiple intended clients?)
-Unlike UDP there is no need for a source port since there is no concept of servers and clients in a disaster radio network, only peers. We have no planned support for TCP-like connections.
+struct Datagram {
+    uint8_t destination[ADDR_LENGTH]; // all zeros for loopback, all Fs for broadcast
+    uint8_t type; // similar function to UDP port number
+    uint8_t message[233];
+};
 
 Layer 3 receives datagrams from Layer 2, interprets datagram header, determines if a certain client is the intended recipent using the destination port, and sends the datagram to Layer 4  
 
 Layer 3 receives messages from Layer 4 along with information about the destination address and port, using this creates a datagram that is sent to Layer 2  
 
 ## Layer 4
-The application layer. Can be anything from a Serial console to a WebSocket application to a BLE-connected Android application. Takes 
+The application layer. Can be anything from a Serial console to a WebSocket application to a BLE-connected Android application. This is message that must be interpreted by the application. Any format can be used for the remaining 233 bytes as long as the intended recipient understands it (e.g. a type 'c' message intended for the chat app may be formatted differently from a type 'm' message intended mapping app).
