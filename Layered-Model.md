@@ -40,7 +40,7 @@ struct Packet {
     uint8_t source[ADDR_LENGTH];
     uint8_t nextHop[ADDR_LENGTH];
     uint8_t sequence;
-    uint8_t type; //replace with one bit flag to signify a routing table packet?
+    boolean routing; //one bit flag to signify a routing table packet
     uint8_t datagram[240];
 };
 ```
