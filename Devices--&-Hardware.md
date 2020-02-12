@@ -3,8 +3,13 @@
 | Device       | CE/ FCC         | Power consumption | Note        | cost         | 
 | ------------- |:-------------:| -----:| ------------- |:-------------:|
 | TTGOv2    | No | 78 - 256mA | Supported, available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
+| Disaster Radio v5     | No              |   ?       | Open Source board [in development](https://github.com/sudomesh/disaster-radio/wiki/Board-v5-Plans) | ~$?     |
 | Lopy      | Yes                |   ?       | Untested, should be good for infrastructure   | ~$40      |
-| M5 stack | Yes     |    ? | Untested | ~$40      |   
+| M5 stack | Yes     |    ? | Untested | ~$40      |
+
+# Solar nodes 
+
+A user has drafted a list of parts for a solar-powered system [here](https://my.aliexpress.com/wishlist/shared.htm?groupId=100000018985469) This system is in the early stages of testing, proceed at your own risk. This [controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) is an upgrade over the Aliexpress one, the batteries will last longer. 
 
 # Research for custom boards
 
