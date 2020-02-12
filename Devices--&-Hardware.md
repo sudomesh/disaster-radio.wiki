@@ -2,9 +2,9 @@
 
 | Device       | CE/ FCC         | Power consumption | Note        | cost         | 
 | ------------- |:-------------:| -----:| ------------- |:-------------:|
-| TTGOv2    | No | 78 - 256mA | Supported, available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
+| TTGOv2    | No |[105mA](https://github.com/sudomesh/disaster-radio/issues/45#issuecomment-583372192) (Bluetooth) | Supported, available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
 | Disaster Radio v5     | No              |   ?       | Open Source board [in development](https://github.com/sudomesh/disaster-radio/wiki/Board-v5-Plans) | ~$?     |
-| Lopy      | Yes                |   ?       | Untested, should be good for infrastructure   | ~$40      |
+| Lopy      | Yes                |   [~70mA ](https://forum.pycom.io/topic/3709/wake-up-via-lora) (Bluetooth)   | Untested, should be good for infrastructure   | ~$40      |
 | M5 stack | Yes     |    ? | Untested | ~$40      |
 
 # Solar nodes 
