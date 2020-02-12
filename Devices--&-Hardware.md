@@ -9,7 +9,7 @@
 
 # Solar nodes 
 
-A user has drafted a list of parts for a solar-powered system [here](https://my.aliexpress.com/wishlist/shared.htm?groupId=100000018985469) This system is in the early stages of testing, proceed at your own risk. This [controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) is an upgrade over the Aliexpress one, the batteries will last longer. 
+A user has drafted a list of parts for a solar-powered system [here](https://my.aliexpress.com/wishlist/shared.htm?groupId=100000018985469), this system is in the early stages of testing, proceed at your own risk. This [controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) is an upgrade over the Aliexpress one, the batteries will last longer. Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
 
 # Research for custom boards
 
