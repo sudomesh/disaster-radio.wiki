@@ -1,3 +1,13 @@
+# Dev boards
+
+| Device       | CE/ FCC         | Power consumption | Note        | cost         | 
+| ------------- |:-------------:| -----:| ------------- |:-------------:|
+| TTGOv2    | No | 78 - 256mA | Supported, available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
+| Lopy      | Yes                |   ?       | Untested, should be good for infrastructure   | ~$40      |
+| M5 stack | Yes     |    ? | Untested | ~$40      |   
+
+# Research for custom boards
+
 All are initial estimations, probably missing a component or two and haven't scoured for bulk prices on everything:
 * [ESP8266](https://www.aliexpress.com/item/10-sets-D1-Mini-Mini-nodemcu-4-m-bytes-moon-esp8266-WiFi-Internet-of-things-based/32770758142.html) - $2.50
 * LoRa Transceiver - [HackRF RFM95W](https://www.digikey.com/products/en/rf-if-and-rfid/rf-transceiver-modules/872?k=RFM95) - $7 OR [Dorji DRF1276G](https://www.tindie.com/products/DORJI_COM/868mhz-915mhz-sx1276-module-drf1276g/) - $6
