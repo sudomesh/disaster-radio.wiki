@@ -6,8 +6,11 @@
 | Disaster Radio v5     | No              |   ?       | Todo|Open Source board [in development](https://github.com/sudomesh/disaster-radio/wiki/Board-v5-Plans) | ~$30?     |
 | Lopy4      | Yes                |   [~70mA ](https://forum.pycom.io/topic/3709/wake-up-via-lora) (Bluetooth)   | Todo| should be good for infrastructure   | [~$50](https://pycom.io/product/lopy4/)     |
 | Sparkfun 1 channel gateway | No     |    ? |Experimental | [Edit this](https://github.com/beegee-tokyo/disaster-radio/blob/master/platformio.ini#L16) | [~$35](https://www.sparkfun.com/products/15006)     |
-| M5 stack & Ra-01H  | Yes     |    ? |Todo | Only the Ra-01H module will work, take care to buy this version, at the correct frequency for your country | [~$35](https://uk.banggood.com/M5Stack-ESP32-MPU9250-9Axies-Motion-Sensor-Core-Extensible-IoT-Development-Board-Kit-p-1240222.html) + [~$18](https://uk.banggood.com/M5Stack-Wireless-LoRa-Module-868MHz-Communicate-Module-Ra-01H-with-Prototyping-Area-SPI-Communication-Protoco-p-1600755.html)      |
-| Heltec V2 | No     |    ? |Experimental | Poor RF, short range [Edit this](https://github.com/sudomesh/disaster-radio/blob/4ffd764bfdc2674b639d2415c09eba35b8eccb35/platformio.ini#L45)| [~$9](https://www.aliexpress.com/item/1000006969786.html)   |
+| M5 stack & Ra-01H  | Yes     |    ? |Todo | Only the Ra-01H module [will work](https://github.com/cyberman54/ESP32-Paxcounter/blob/080e7f1c90137dfd42159dabc0763b084775d9b0/src/hal/m5core.h), take care to buy this version, at the correct frequency for your country | [~$35](https://uk.banggood.com/M5Stack-ESP32-MPU9250-9Axies-Motion-Sensor-Core-Extensible-IoT-Development-Board-Kit-p-1240222.html) + [~$18](https://uk.banggood.com/M5Stack-Wireless-LoRa-Module-868MHz-Communicate-Module-Ra-01H-with-Prototyping-Area-SPI-Communication-Protoco-p-1600755.html)      |
+| Heltec V2 | No     |    ? |Experimental | Poor performance, short range [Edit this](https://github.com/sudomesh/disaster-radio/blob/4ffd764bfdc2674b639d2415c09eba35b8eccb35/platformio.ini#L14) before compile| [~$9](https://www.aliexpress.com/item/1000006969786.html)   |
+| TTGO V1 | No     |    ? |Experimental | Poor performance, short range [Edit this](https://github.com/sudomesh/disaster-radio/blob/4ffd764bfdc2674b639d2415c09eba35b8eccb35/platformio.ini#L14) before compile| [~$9](https://www.aliexpress.com/item/4000452434220.html)   |
+| TTGO Tbeam | No     |    ? |Experimental | No GPS support yet [Edit this](https://github.com/sudomesh/disaster-radio/blob/4ffd764bfdc2674b639d2415c09eba35b8eccb35/platformio.ini#L14) before compile| [~$24](https://www.aliexpress.com/item/33046118166.html)|
+
 
 
 # Complete solar nodes 
