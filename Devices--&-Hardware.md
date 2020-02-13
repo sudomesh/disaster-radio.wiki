@@ -1,13 +1,14 @@
 # Dev boards
 
-| Device       | CE/ FCC         | Power consumption | Note        | cost         | 
-| ------------- |:-------------:| -----:| ------------- |:-------------:|
-| TTGOv2    | No |[105mA](https://github.com/sudomesh/disaster-radio/issues/45#issuecomment-583372192) (Bluetooth) | Supported, available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
-| Disaster Radio v5     | No              |   ?       | Open Source board [in development](https://github.com/sudomesh/disaster-radio/wiki/Board-v5-Plans) | ~$?     |
-| Lopy      | Yes                |   [~70mA ](https://forum.pycom.io/topic/3709/wake-up-via-lora) (Bluetooth)   | Untested, should be good for infrastructure   | ~$40      |
-| M5 stack | Yes     |    ? | Untested | ~$40      |
+| Device       | CE/ FCC         | Power consumption | Support      | Note | cost         | 
+| ------------- |:-------------:| -----:| ------------- |:-------------:| :-------------:|
+| TTGOv2    | No |[105mA](https://github.com/sudomesh/disaster-radio/issues/45#issuecomment-583372192) (Bluetooth) | Supported| Available pre-flashed  |  [~$17](https://www.aliexpress.com/item/4000396836096.html) | 
+| Disaster Radio v5     | No              |   ?       | Todo|Open Source board [in development](https://github.com/sudomesh/disaster-radio/wiki/Board-v5-Plans) | ~$30?     |
+| Lopy4      | Yes                |   [~70mA ](https://forum.pycom.io/topic/3709/wake-up-via-lora) (Bluetooth)   | Todo| should be good for infrastructure   | [~$50](https://pycom.io/product/lopy4/)     |
+| Sparkfun 1 channel gateway | No     |    ? |Experimental | [Edit this](https://github.com/beegee-tokyo/disaster-radio/blob/master/platformio.ini#L16) | [~$35](https://www.sparkfun.com/products/15006)     |
+| M5 stack & Ra-01H  | Yes     |    ? |Todo | Only the Ra-01H module will work, take care to buy this version, at the correct frequency for your country | [~$35](https://uk.banggood.com/M5Stack-ESP32-MPU9250-9Axies-Motion-Sensor-Core-Extensible-IoT-Development-Board-Kit-p-1240222.html) + [~$18](https://uk.banggood.com/M5Stack-Wireless-LoRa-Module-868MHz-Communicate-Module-Ra-01H-with-Prototyping-Area-SPI-Communication-Protoco-p-1600755.html)      |
 
-# Solar nodes 
+# Complete solar nodes 
 
 A user has drafted a list of parts for a solar-powered system [here](https://my.aliexpress.com/wishlist/shared.htm?groupId=100000018985469), this system is in the early stages of testing, proceed at your own risk. This [controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) is an upgrade over the Aliexpress one, the batteries will last longer. Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
 
