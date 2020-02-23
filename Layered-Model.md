@@ -40,10 +40,13 @@ struct Packet {
     uint8_t source[ADDR_LENGTH];
     uint8_t nextHop[ADDR_LENGTH];
     uint8_t sequence;
-    boolean routing; //one bit flag to signify a routing table packet TODO, encode to one bit in layer 1?
     uint8_t datagram[240];
 };
 ```
+The nextHop bytes can be one of three values,
+* the address of the neighbor node with the best route to the destination address 
+* the broadcast address FF:FF:FF:FF:FF:FF
+* the routing address AF:FF:FF:FF:FF:FF which signifies that the packet contains routing table information 
 
 Layer 2 receives packets from Layer 1, interprets the header, and either forwards the packet by sending the packet back down to Layer 1 or it sends the packet to Layer 3 to be consumed by a service/application.
 
