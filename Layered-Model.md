@@ -64,9 +64,9 @@ struct Datagram {
 };
 ```
 
-Layer 3 receives datagrams from Layer 2, interprets datagram header, determines if a certain client is the intended recipent using the destination port, and sends the datagram to Layer 4  
+Layer 3 receives datagrams from Layer 2, interprets datagram header, and sends the datagram to Layer 4  
 
-Layer 3 receives messages from Layer 4 along with information about the destination address and port, using this creates a datagram that is sent to Layer 2  
+Layer 3 receives messages from Layer 4 along with information about the destination address and type, using this to create a datagram that is sent to Layer 2  
 
 ## Layer 4
-The application layer. Can be anything from a Serial console to a WebSocket application to a BLE-connected Android application. This is message that must be interpreted by the application. Any format can be used for the remaining 233 bytes as long as the intended recipient understands it (e.g. a type 'c' message intended for the chat app may be formatted differently from a type 'm' message intended mapping app).
+The application layer. Can be anything from a Serial console to a WebSocket application to a BLE-connected Android application. The message contained in the datagram (or the entire datagram itself) must be interpreted by the application. Any format can be used for the remaining 233 bytes as long as the intended recipient understands it (e.g. a type 'c' message intended for the chat app may be formatted differently from a type 'm' message intended mapping app). An application could choose to "listen" for specific types of datagrams and ignore any datagrams that are not relevant or cannot be interpreted.
