@@ -16,5 +16,5 @@ Here are some pages:
 * [[LoRa]]: Info on the LoRa modulation scheme
 * [[Antennas and impedance matching]]: Learning resources and VNA comparison
 * [[Protocol]]: Details the LoRaLayer2 routing protocol used in disaster.radio communication
-* [[Devices--&-Hardware]]: Table of supported development boards
+* [Devices & Hardware](https://github.com/sudomesh/disaster-radio/wiki/Devices--&-Hardware): Table of supported development boards
 * [[Use Cases]]: Real-life examples of communities that could benefit from this project, whose particular needs and environments should principally shape future development.
