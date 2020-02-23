@@ -13,8 +13,8 @@ See [Archived Goals](https://github.com/sudomesh/disaster-radio/wiki/Archived-Go
 Here are some pages:
 
 * [[Power]]: Power consumption, solar power, batteries, etc.
-* [[LoRa]]: Info on the LoRa protocol
+* [[LoRa]]: Info on the LoRa modulation scheme
 * [[Antennas and impedance matching]]: Learning resources and VNA comparison
-* [[Protocol]]: Details networking protocol used in disaster.radio messages
-* [[Materials Cost Breakdown]]: Aiming for lowest cost of reliable and readily-available components!
+* [[Protocol]]: Details the LoRaLayer2 routing protocol used in disaster.radio communication
+* [[Devices & Hardware]]: Table of supported development boards
 * [[Use Cases]]: Real-life examples of communities that could benefit from this project, whose particular needs and environments should principally shape future development.
