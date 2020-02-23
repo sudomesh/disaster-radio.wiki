@@ -1,7 +1,5 @@
 Welcome to the DisasterRadio git wiki!
 
-See [Archived Goals](https://github.com/sudomesh/disaster-radio/wiki/Archived-Goals) for a list of past projects.
-
 Current goals:
 - [ ] create config file and config update logic (allow config of hostname, SSID, localAddress? LoRa frequency? spreading factor?)
 - [x] refactor logic for routed messages (add broadcast addr condition)
@@ -9,6 +7,8 @@ Current goals:
 - [ ] Create automated builds of LoRaLayer2 with TravisCI
 - [ ] Update documentation of firmware and hardware (suggested boards, solar panels, batteries, etc)
 - [ ] revisit [map tile webapp](https://github.com/sudomesh/disaster-radio-map)
+
+See [Archived Goals](https://github.com/sudomesh/disaster-radio/wiki/Archived-Goals) for a list of past projects.
 
 Here are some pages:
 
