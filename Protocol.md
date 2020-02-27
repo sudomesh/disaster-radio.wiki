@@ -1,5 +1,5 @@
 # LoRa Layer 2 Disaster Area Network
-A disaster area network (DAN) is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the Layer 2 protocol developed for use on DANs.
+A disaster area network (DAN) is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the [Layer 2 protocol](https://github.com/sudomesh/LoRaLayer2) developed for use on DANs.
  
 # Outline:
 * [Existing Work](https://github.com/sudomesh/disaster-radio/wiki/Protocol#existing-work)
@@ -262,8 +262,9 @@ When this packet is received by neighboring nodes, they check if the nextHop spe
 Route selection is done on node-by-node basis, there is no intention to implement source-specific routing. Each node maintains only possible routes with lowest distance to a destination in it routing table. When a node receives a routed packet that it is intended to retransmit, it will refer to it's routing table find the best nextHop. By default, a node will select the nextHop that gives the lowest distance route. In the event of a tie, i.e. two routes with the same number of hops, the retransmitting node will break the tie by selecting the route with the better metric.
 
 # Current Implementations
+We use the code developed in the simulator on ESP32 dev boards:  
+https://github.com/sudomesh/LoRaLayer2
+
 The network stack and routing protocol outlined in this wiki is being developed with our network simulator,  
 https://github.com/sudomesh/disaster-radio-simulator  
-We actively porting and generalizing the code developed in the simulator to our hardware,  
-https://github.com/sudomesh/disaster-radio/tree/simulator-port  
 
