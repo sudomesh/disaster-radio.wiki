@@ -1,6 +1,8 @@
 
 # User Stories
 
+ What is the use case that gets people using this every day, so that it works in an emergency? 
+
 ## Where internet infrastructure is unavailable 
 
 * As a hiker, I want to share my location with my friends so that they can find me if I hurt myself.
