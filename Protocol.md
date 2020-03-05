@@ -80,20 +80,19 @@ Semetech's specifications for LoRa tranceivers include a header (set explicit or
 
 Currently, we are using an explicit header, though we should consider switching to implicit, 
 
-Byte 0 |    Byte 1   | Byte 2 - 7 | Byte 8 - 13  | Byte 14   | Byte 15 | Byte 16 - 256
--------|-------------|------------|--------------|-----------|---------|---------------
-ttl    | totalLength |   source   | destination  |  sequence |  type   | data
+Byte 0 |    Byte 1   | Byte 2 - 7 | Byte 8 - 13  | Byte 14   | Byte 15 - 256
+-------|-------------|------------|--------------|-----------|---------------
+ttl    | totalLength |   source   |   nextHop    |  sequence |  data
 
 where,  
 `ttl` is the "time to live", i.e. the number of hops allowed before message is discarded by a node  
 `totalLength` is the entire length of the paket (header + data)  
 `source` is the 6 byte address of node that originated the message   
-`destination` is the 6 byte address of intended destination node   
+`nextHop` is the 6 byte address of next hop of the route  
 `sequence` is the global message counter that determines packet loss rate  
-`type` is a single ASCII character that describes content of payload (e.g. r = route, c = chat, m = maps, etc)  
 `data` is the content of message to be interpreted by application layer  
 
-Addiontal header space may be allotted for client IDs tied to websocket clients that have logged into the node,  
+Additional header space may be allotted for client IDs tied to websocket clients that have logged into the node,  
 source client ID - a unique identifier of web socket client or the system (default last 4 bytes of MAC?)
 destination client ID - a unique identifier of intended recipient (0xFF for any recipient).
 
@@ -105,7 +104,7 @@ Should the node retransmit a message or not? This decision is based on a few of 
 
 1. Am I the intended nextHop address?
 2. Is the destination address in the node's routing table?
-3. Has the packet exceed it's time to live?
+3. Has the packet exceeded it's time to live?
 
 DAN routing is managed by two tables that answer two questions,
 * the neighbor table - who's around me?
@@ -130,8 +129,10 @@ struct NeighborTableEntry{
 
 ### Hello packets
 In order to avoid flooding the network, hello packets have a TTL of 1, meaning they are only transmitted a single hop to immeadiate neighbors.
-This also implements a simple multicast address, such that the address `0xFFFFFFFFFFFF` refers to all immeadiate neighbors.
+This also implements a simple multicast address, such that the address `0xFFFFFFFFFFFF` refers to all immediate neighbors.
 A hello packet can seen as any packet addressed to all neighbors using the neighbor multicast address. However, since every neighbor should, ideally, receive every packet transmitted by a neighboring node and every packet contains the global sequence number for the neighboring node, any packet can be considered a hello packet and be used to update the neighbor table.
+
+Note: in the current implementation, a hello packet is nothing more than an empty routing table packet
 
 ## Routing table
 A routing table entry on a disaster radio node consists of the following,  
