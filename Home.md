@@ -15,7 +15,7 @@ If you would like to contribute to the development of disaster.radio, see [our p
 * [[Use Cases]]: Real-life examples of communities that could benefit from this project, whose particular needs and environments should principally shape future development.
 
 ## Existing work
-There are a number of projects similar to disaster radio that are being developed by folks around the world. Below are a FOSS-oreinted projects that solve similar problems to disaster.radio. Credit to Nico Pace for originally compiling [this list](https://communitynetworks.group/t/long-range-low-bandwidth-mesh-projects-for-good/306).
+There are a number of projects similar to disaster radio that are being developed by folks around the world. Below are FOSS-oreinted projects that solve similar problems to disaster.radio. Credit to Nico Pace for originally compiling [this list](https://communitynetworks.group/t/long-range-low-bandwidth-mesh-projects-for-good/306).
 
 * https://www.meshtastic.org/
 * https://locha.io/
