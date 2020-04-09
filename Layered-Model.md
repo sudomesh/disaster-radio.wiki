@@ -60,7 +60,7 @@ The transport layer. This has some similarities to UDP. It made up of what we ha
 struct Datagram {
     uint8_t destination[ADDR_LENGTH]; // all zeros for loopback, all Fs for broadcast
     uint8_t type; // similar function to UDP port number
-    uint8_t message[233];
+    uint8_t message[239];
 };
 ```
 
