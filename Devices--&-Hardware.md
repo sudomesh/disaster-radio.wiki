@@ -19,8 +19,9 @@
 A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), 
 
 * Solar systems are very context-dependent. This system is designed on these assumptions: The device is using BLE rather than Wifi, it is clocked at 80Mhz. There is at least one hour of sunlight at the midwinter. 
-* If you get more than one hour of sunlight in winter you could try a smaller panel or battery bank. If you get less than one hour of sunlight then you need a larger panel and battery bank.
 * Where there is at least one hour of sunlight a day year-round; A 20w panel and 4 x 1600mA batteries are probably adequate. 
+* If you get more than one hour of sunlight in winter you could try a smaller panel or battery bank. 
+* If you get less than one hour of sunlight then you need a larger panel and battery bank.
 * Ensure that your panel comes with a built-in [Schottky diode](https://en.wikipedia.org/wiki/Schottky_diode#Reverse_current_and_discharge_protection), or [add one](https://www.aliexpress.com/af/schottky-diode.html?trafficChannel=af&d=y&CatId=0&SearchText=schottky+diode&ltype=affiliate&SortType=price_asc&groupsort=1&page=1) to the circuit yourself
 * Xorbit will solder screw terminals to the solar controller on request for a couple of dollars
 * For panels up to ~37w the 2.1A solar controller will work
