@@ -20,8 +20,7 @@ A user has drafted a list of parts for a solar-powered system [here](https://s.c
 
 * Solar systems are very context-dependent. This system is designed on these assumptions: The device is using BLE rather than Wifi, it is clocked at 80Mhz. There is at least 1 kWh/m2/day of irradiance during midwinter. 
 * Where there is at least 1 kWh/m2/day in winter; A 20w panel and 4 x 1800mA batteries are probably adequate. 
-* If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. 
-* If you get less than [1kWh/m2/day](http://www.solarelectricityhandbook.com/solar-irradiance.html) in winter then you need a larger panel and battery bank.
+* If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. If you get less than this then you need a larger panel and battery bank.
 
 | Part      | Spec         | Source     | Note | cost         | 
 | ------------- |:-------------:|  ------------- |:-------------:| :-------------:|
