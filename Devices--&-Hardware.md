@@ -23,7 +23,7 @@ A user has drafted a list of parts for a solar-powered system [here](https://s.c
 * If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. 
 * If you get less than [1kWh/m2/day](http://www.solarelectricityhandbook.com/solar-irradiance.html) in winter then you need a larger panel and battery bank.
 * Ensure that your panel comes with a built-in [Schottky diode](https://en.wikipedia.org/wiki/Schottky_diode#Reverse_current_and_discharge_protection), or [add one](https://www.aliexpress.com/af/schottky-diode.html?trafficChannel=af&d=y&CatId=0&SearchText=schottky+diode&ltype=affiliate&SortType=price_asc&groupsort=1&page=1) to the circuit yourself
-* Xorbit will solder screw terminals to the solar controller on request for a couple of dollars
+* Xorbit will solder screw terminals to the [solar controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) on request for a couple of dollars
 * For panels up to ~37w the 2.1A solar controller will work
 * Ask for the Thermistor to be included with the charge controller
 * If it falls below freezing in your climate add [heating pads](https://www.aliexpress.com/item/4000603792416.html) to the batteries
