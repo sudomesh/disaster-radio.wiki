@@ -16,7 +16,7 @@
 
 # Complete solar nodes 
 
-A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), a 20w panel and 4 x 1600mA batteries are probably good for latitude ~50, for higher latitude consider a larger panel. this system is in the early stages of testing, proceed at your own risk. 
+A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), a 20w panel and 4 x 1600mA batteries are probably good for latitude ~50, for higher latitude consider a larger panel. This system is in the early stages of testing, proceed at your own risk. There is a bit of documentation on how to put the solar system together [here](https://hackaday.io/project/170069-disaster-radio-lora-mesh)
 
 Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
 
