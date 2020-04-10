@@ -16,23 +16,16 @@
 
 # Complete solar nodes 
 
-A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), a 20w panel and 4 x 1600mA batteries are probably good for latitude ~50, for higher latitude consider a larger panel. This system is in the early stages of testing, proceed at your own risk. There is a bit of documentation on how to put the solar system together [here](https://hackaday.io/project/170069-disaster-radio-lora-mesh)
+A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), 
 
-Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
+* Solar systems are very context-dependent. This system is designed on these assumptions: The device is using BLE rather than Wifi, it is clocked at 80Mhz. There is at least one hour of sunlight at the midwinter. 
+* If you get more than one hour of sunlight in winter you could try a smaller panel or battery bank. If you get less than one hour of sunlight then you need a larger panel and battery bank.
+* Where there is at least one hour of sunlight a day year-round; A 20w panel and 4 x 1600mA batteries are probably adequate. 
+* Xorbit will solder screw terminals to the solar controller on request for a couple of dollars
+* For panels up to ~37w the 2.1A solar controller will work
+* Ask for the Thermistor to be included with the charge controller
+* You only need two core cable for the solar panel, 
+* Plastic solar panels typically degrade and fail faster than glass panels
+* There is a bit of documentation on how to put the solar system together [here](https://hackaday.io/project/170069-disaster-radio-lora-mesh)
+* Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
 
-# Research for custom boards
-
-All are initial estimations, probably missing a component or two and haven't scoured for bulk prices on everything:
-* [ESP8266](https://www.aliexpress.com/item/10-sets-D1-Mini-Mini-nodemcu-4-m-bytes-moon-esp8266-WiFi-Internet-of-things-based/32770758142.html) - $2.50
-* LoRa Transceiver - [HackRF RFM95W](https://www.digikey.com/products/en/rf-if-and-rfid/rf-transceiver-modules/872?k=RFM95) - $7 OR [Dorji DRF1276G](https://www.tindie.com/products/DORJI_COM/868mhz-915mhz-sx1276-module-drf1276g/) - $6
-* [Custom PCB - ~180x120, 4 layer, 100ct](https://www.seeedstudio.com/fusion_pcb.html) - $6.50
-* [900MHz Omni-directional Antenna 5dBi](https://www.ebay.com/itm/GSM-900MHZ-Omnidirectional-Wireless-Module-Antenna-SMA-Head-5DBI-19cm/281782888586) - $3
-* [Solar Panel - 6V, 3W, 120mAH](https://www.ebay.com/i/121104191012?chn=ps&dispItem=1) - [another option](https://www.tvc-mall.com/details/3w-6v-diy-monocrystalline-silicon-solar-panel-145mm-x-145mm-sku85020025a.html) - $5-6
-* [LiOn Battery](http://www.dx.com/p/ultrafire-18650-3-7v-3600mah-batteries-pair-50486) - 3.7V 3600mAh - $4
-OR
-* LTO battery? - NEED TO RESEARCH COSTS
-* Battery charging circuit: [CN3791](https://www.aliexpress.com/item/Free-Shipping-10pcs-lot-CN3791-single-lithium-battery-charge-management-patch-SSOP10-new-original/32554882437.html) + passive components - $1.50
-* [3.3V buck converter](https://www.adafruit.com/product/2745) - $5
-* Enclosure - ~$5
-
-Total: ~$40
