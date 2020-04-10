@@ -22,13 +22,22 @@ A user has drafted a list of parts for a solar-powered system [here](https://s.c
 * Where there is at least 1 kWh/m2/day in winter; A 20w panel and 4 x 1800mA batteries are probably adequate. 
 * If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. 
 * If you get less than [1kWh/m2/day](http://www.solarelectricityhandbook.com/solar-irradiance.html) in winter then you need a larger panel and battery bank.
-* Ensure that your panel comes with a built-in [Schottky diode](https://en.wikipedia.org/wiki/Schottky_diode#Reverse_current_and_discharge_protection), or [add one](https://www.aliexpress.com/af/schottky-diode.html?trafficChannel=af&d=y&CatId=0&SearchText=schottky+diode&ltype=affiliate&SortType=price_asc&groupsort=1&page=1) to the circuit yourself
-* Xorbit will solder screw terminals to the [solar controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/) on request for a couple of dollars
-* For panels up to ~37w the 2.1A solar controller will work
-* Ask for the Thermistor to be included with the charge controller
-* If it falls below freezing in your climate add [heating pads](https://www.aliexpress.com/item/4000603792416.html) to the batteries
-* You only need two core cable for the solar panel, 
-* Plastic solar panels typically degrade and fail faster than glass panels
+
+| Part      | Spec         | Source     | Note | cost         | 
+| ------------- |:-------------:|  ------------- |:-------------:| :-------------:|
+| Solar panel    | 10w - 40w, glass lasts longer| Aliexpress/ Ebay   | Ensure that your panel comes with a built-in [Schottky diode](https://en.wikipedia.org/wiki/Schottky_diode#Reverse_current_and_discharge_protection), or [add one](https://www.aliexpress.com/af/schottky-diode.html?trafficChannel=af&d=y&CatId=0&SearchText=schottky+diode&ltype=affiliate&SortType=price_asc&groupsort=1&page=1) to the circuit yourself|  [~$40](https://www.aliexpress.com/item/4000396836096.html) |
+| LifePO4 charge controller     | LifePO4 are considerably safer than other Lithium batteries | [Tindie](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/)    | Xorbit will solder screw terminals to the solar controller on request for a couple of dollars. For panels up to ~37w the 2.1A solar controller will work. Ask for the Thermistor to be included with the charge controller. If it falls below freezing in your climate add [heating pads](https://www.aliexpress.com/item/4000603792416.html) to the batteries | [~$20](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/)      | 
+| Twin core cable     |   0.5mm or thicker     | Aliexpress/ local    | to connect the panel to the charge controller | ~$1   | 
+| 18650 LifePO4     | 1800MAh       | Aliexpress    | Should include under/overvoltage protection | ~$25       | 
+| Antenna    | 868Mhz or 915Mhz, Male SMA, Physically thinner than 0.8cm.     | Aliexpress    | Testing needed | ~$3.5     | 
+| Waterproof box    | IP68   | Aliexpress    | The one specified includes pre-drilled cable glands | ~$5     | 
+| Battery holder    | 2pc 18650 holder   | Aliexpress    | The one specified includes pre soldered cables | ~$2.5     | 
+| Adhesive silicone    | *  | Aliexpress    | To hold components in place | ~$3.5     | 
+
 * There is a bit of documentation on how to put the solar system together [here](https://hackaday.io/project/170069-disaster-radio-lora-mesh)
 * Work is also being done on a [custom controller](https://github.com/sudomesh/disaster-radio/wiki/Solar-MPPT-battery-charge-controller)
+
+
+
+
 
