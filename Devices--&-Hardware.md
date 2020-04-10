@@ -16,7 +16,7 @@
 
 # Complete solar nodes 
 
-A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), 
+A user has drafted a list of parts for a solar-powered system [here](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), the only tool required is a screwdriver. 
 
 * Solar systems are very context-dependent. This system is designed on these assumptions: The device is using BLE rather than Wifi, it is clocked at 80Mhz. There is at least 1 kWh/m2/day of irradiance during midwinter. 
 * Where there is at least 1 kWh/m2/day in winter; A 20w panel and 4 x 1800mA batteries are probably adequate. 
