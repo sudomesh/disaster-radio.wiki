@@ -19,8 +19,7 @@
 Below is a draft list of parts for a solar-powered system, also [here as Aliexpress list](https://s.click.aliexpress.com/e/_dU9PdHD) to be used with [this controller](https://www.tindie.com/products/xorbit/lifepo4weredsolar1/), the only tool required for assembly is a screwdriver. 
 
 * Solar systems are very context-dependent. This system is designed with these assumptions: The device is using BLE rather than Wifi, it is clocked at 80Mhz and there is at least 1 kWh/m2/day of irradiance during midwinter. 
-* Where there is at least 1 kWh/m2/day in winter; A 20w panel and 4 x 1800mA batteries are probably adequate. 
-* If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. If you get less than this, then you need a larger panel and battery bank.
+* Where there is at least 1 kWh/m2/day in winter; A 20w panel and 4 x 1800mA batteries are probably adequate. If you get more than [1 kWh/m2/day in winter](http://www.solarelectricityhandbook.com/solar-irradiance.html) you could try a smaller panel or battery bank. If you get less than this, then you need a larger panel and battery bank.
 
 | Part      | Spec         | Source     | Note | cost         | 
 | ------------- |:-------------:|  ------------- |:-------------:| :-------------:|
