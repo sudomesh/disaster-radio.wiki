@@ -1,5 +1,5 @@
 # LoRa Layer 2 Networking (LoRa Mesh)
-A LoRaLayer2 (LL2) network is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the [LoRaLayer2 protocol](https://github.com/sudomesh/LoRaLayer2) developed for use on LoRa mesh networks.
+A LoRaLayer2 (LL2) network is a hetreogenous wireless mesh network that utilizes the LoRa modulation scheme for point-to-point or point-to-multipoint connections between nodes. The following document describes the [LoRaLayer2 protocol](https://github.com/sudomesh/LoRaLayer2) developed for use on LoRa mesh networks. The LoRaLayer2 protocol is a minimal distance vector routing protcol that incorporates elements of dynamic source routing (DSR). 
  
 # Outline:
 * [Existing Work](https://github.com/sudomesh/disaster-radio/wiki/Protocol#existing-work)
@@ -44,7 +44,10 @@ Implement a network stack for LoRa mesh networks that is capable of,
 * LoRa devices operate at 915 MHz, in North America. This is in the 33cm ISM band (902-928MHz), it does not require license to use and allows retransmission of packets and encryption of messages, https://www.itu.int/net/ITU-R/terrestrial/faq/index.html#g013.
 
 ## Network structure  
-The structure of a LoRa mesh network is assumed to be x number of devices (or nodes) with a single radio transceiver interface that transmits messages omnidirectionally such that, under ideal conditions, all nodes should receive every message transmitted by a neighboring node. LoRa packets take a relatively long time (200ms - 1s) to be transmited, therefore the duty-cycle of devices should be proportional to the number of devices on the network (or number of neighbors?) to guarentee a certain RF air quality.  
+The structure of a LoRa mesh network is assumed to be x number of devices (or nodes) with a single radio transceiver interface that transmits messages omnidirectionally such that, under ideal conditions, all nodes should receive every message transmitted by a neighboring node. LoRa packets take a relatively long time (200ms - 1s) to be transmited, therefore the duty-cycle of devices should be proportional to the number of devices on the network (or number of neighbors?) to guarentee a certain RF air quality.
+
+## Network stack
+This article deals mostly with the Layer2 aspects of the network, for an overview of the full stack used by disaster radio nodes, see [Layered Model](https://github.com/sudomesh/disaster-radio/wiki/Layered-Model).
 
 
 ## LoRa airtime
@@ -80,38 +83,50 @@ There are two addresses reserved for device function,
 * `aF:FF:FF:FF` packets containing routing table information meant for LL2 routing table managment
 
 # Packet Structure
+A packet is the Layer 2 data structure. It is rewritten at every hop in the route, while the datagram inside of the packet remains the same over the course of the route.
+
 Semetech's specifications for LoRa tranceivers include a header (set explicit or implicit). When set in explicit mode, a header will be sent that contains the payload's length, coding rate, and the presence of a CRC, (link to RFM doc) https://revspace.nl/DecodingLora. In implicit mode, only a preamble is sent to intitiate communication.
 
 Currently, we are using an explicit header, though we should consider switching to implicit, 
 
-Byte 0 |    Byte 1   | Byte 2 - 5 | Byte 6 - 9  | Byte 10   | Byte 11 - 256
--------|-------------|------------|-------------|-----------|---------------
-ttl    | totalLength |   source   |   nextHop   |  sequence |  datagram
+Byte 0 |    Byte 1   | Byte 2 - 5 | Byte 6 - 9   | Byte 10   | Byte 11 - 14 | Byte 15  | Byte 16 | Byte 17 - 255
+-------|-------------|------------|--------------|-----------|--------------|----------|---------|-------------
+ttl    | totalLength |   sender   |   receiver   |  sequence |    source    | hopCount | metric  |  datagram
 
 where,  
 `ttl` is the "time to live", i.e. the number of hops allowed before message is discarded by a node  
-`totalLength` is the entire length of the paket (header + data)  
-`source` is the 4 byte address of node that originated the message   
-`nextHop` is the 4 byte address of next hop of the route  
-`sequence` is the global message counter that determines packet loss rate  
+`totalLength` is the entire length of the paket (header length + datagram length)  
+`sender` is the 4 byte address of node that is transmitting the message   
+`receiver` is the 4 byte address of the intender receiver of the packet  
+`sequence` is the global message counter of messages transmitted by sender, determines packet loss rate  
+`source` is the 4 byte address of the node that orginated the datagram
+`hopCount` is the number of hops that the sender is from the source, this is incremented by the receiver
+`metric` is the quality of the link between the sender and the source
 `datagram` is the content of packet to be interpreted by Layer 3 applications
+
+The datagram contains a destination address as well as a one byte `type` indicator which are intended to be written by the Layer3 client that is creates the datagram. While not formally part of the Layer 2 packet header, the destination address is inspected by a node's LoRaLayer2 code in order to route the datagram and update the routing table.
 
 An optional CRC may be included at the end of the payload (it's unclear how or when this is checked, it may be internal to the SX1276?).
 
 # Routing 
-Devices on a LoRa mesh network are assumed to only have a single radio transceiver (though we plan on adding support for two). This means that every routing decision comes down to a single question,
-Should the node retransmit a message or not? This decision is based on a few of conditions,
+Devices on a LoRa mesh network are assumed to only have a single omni-directional radio transceiver (though we plan on adding support for two). This means that every routing decision comes down to a single question that every node asks upon receiving a packet,
+Should I retransmit the datagram or not? This decision is based on a few of conditions,
 
-1. Am I the intended nextHop address?
-2. Is the destination address in the node's routing table?
-3. Has the packet exceeded it's time to live?
+1. Has the packet exceeded it's time to live?
+2. Am I the intended receiver of the packet?
+3. Is the datagram's destination in my routing table?
 
 LL2 routing is managed by two tables that answer two questions,
 * the neighbor table - who's around me?
 * the routing table - who's around who's around me...? 
 
+There are two options for building these tables, proactive and reactive  
+
+* proactive routing is table-driven in the sense that it involves neighbors sharing their routing tables with one another to build a complete table of the network
+* reactive routing is packet-driven in the sense that routes are built on-demand when packets containing messages are sent 
+
 ## Neighbor table
-A neighbor table is generated by both regular messages (i.e. chat, map, etc) and hello packets. When a regular message has not been sent after a specified timeout period, a hello packet will be sent to ensure a node is not dropped from a neighboring node's routing table. A neighbor table entry consists of the following,
+The neighbor table consists of node addresses that are one hop away. It is used to keep track of neighbors for the purpose of creting metrics for the links between the local node and it's neighbors. A neighbor table entry consists of the following,
 
 ```
 struct NeighborTableEntry{
@@ -122,18 +137,13 @@ struct NeighborTableEntry{
 };
 ```
 
-`address` is 6 byte address of neighbor node   
+`address` is 4 byte address of neighbor node   
 `lastReceived` is the sequence number of last received message from this address used to recalculate packet loss  
-`packet_success` is the instanteanous success rate of packets from this address  
+`packet_success` is the instanteanous success rate of packets from this address, equal to 255-packet_loss  
 `metric` is a 0 to 255 representation of quality of link to the neighbor address   
 
-### Hello packets
-A hello packet should be thought of as an empty routing table packet. It is the packet which intiates route discovery.
-In order to avoid flooding the network, hello packets have a TTL of 1, meaning they are only transmitted a single hop to immeadiate neighbors.
-This implements one of the default multicast addresses, `FF:FF:FF:FF`, which refers to all immediate neighbors.
-
 ## Routing table
-A routing table entry on a node in a LoRa mesh network consists of the following,  
+The routing table keeps track of all possible routes avaible from the local node. It is consulted to build the packet header when a datagram is requested to be transmitted by a Layer 3 application. A routing table entry on a node in a LoRa mesh network consists of the following,  
 
 ```
 struct RoutingTableEntry{
@@ -145,27 +155,40 @@ struct RoutingTableEntry{
 };
 ```
 where,  
-`destination` is the 6 byte address of end point of route   
-`nextHop` is the 6 byte address of neighbor through which end point maybe reached   
+`destination` is the 4 byte address of end point of route   
+`nextHop` is the 4 byte address of neighbor through which end point maybe reached   
 `distance` is the number of hops from end point  
 `lastReceived` is the sequence number of last received message from destination used to recalculate packet loss  
 `metric` is a 0 to 255 representation of quality of link between the destination address and its final hop (should be average metric of entire route?) 
 
-Neighbor table entries are routing entries where the destination and next hop are the same and the number of hops is known to be one (zero hops being the localhost).
-When a neighbor is found and added to the neighbor table, it is also added to the routing table as a route via itself and a single hop.
+Neighbor table entries are routing entries where the destination and next hop are the same and the number of hops is known to be one (zero hops being the localhost).  
+When a neighbor is found and added to the neighbor table, it is also added to the routing table as a route via itself and a single hop.  
 
-The routing table is generated by nodes advertising their routes to their neighbors. The advertising of routes requires larger packets to be transmitted and will therefore be sent less often than hello packets.
+## Building routes
+
+LoRaLayer2 uses reactive routing to manage and update the routing table, though proactive routing can be enabled to help build routes more quickly.  
+Routes are discovered by nodes listening to every packet they "hear", even if they are not the intended recipient or next hop node. A node inspect packets for all the included addresses and decides if each address is a possible routes.  
+
+Upon "hearing" a packet from a neighbor, a node will parse the packet for the following,  
+
+* The sender address, to update the associated neighbor table entry and one hop route.  
+
+* The receiver address, if this is not the node's local address or the broadcast address, then the receiver address is added as a possible route of unknown quality 2 hops away (although it may eventually discover that is has a shorter, better route).  
+
+* The source address, if this is different from the sender address, then the source address is added as possible route with a distance of `hopCount + 1` and metric calculated as the weighted average of the metric between listener and the neighbor and the metric between the neighbor and the source (weighted by the number of hops).  
+
+* The destination address,  if this is not the node's local address, the broadcast address, or same as the receiver address, then this is added as possible route of unknown distance and quality.  
 
 ### Routing table packets
-Every so often (maybe after a change in the network, or on set intervals) a node transmits a routing table packet to advertise it's routes to it's neighbors. Much like hello packets, routing tables packets have a ttl of 1 and are addressed to `0xFFFFFFFFFF`, that is all immediate neighbors. The data of this packet containing `n` routes is structured like so,
+If a node operator or network installer would like their network to con verge more quickly, they can enable routing table packets to be transmitted at regular intervals. A routing table packet advertises a node's routes to it's neighbors. Routing tables packets have a ttl of 1 and are addressed to the multicast address `0xaFFFFF`. The data of this packet containing `n` routes is structured like so,
 
-Byte 11 to 14             |    Byte 15               | Byte 16                |... | Byte n * 6 to (n * 6)+3  |    Byte (n * 6)+4        | Byte (n * 6)+5     
+Byte 17 to 20             |    Byte 21               | Byte 22                |... | Byte n * 6 to (n * 6)+3  |    Byte (n * 6)+4        | Byte (n * 6)+5     
 --------------------------|--------------------------|------------------------|----|--------------------------|--------------------------|---------------------
 routeTable[0].destination | routeTable[0].distance   | routeTable[0].  metric |    |routeTable[n].destination | routeTable[n].distance   | routeTable[n].metric   
 
 On reception by a neighboring node, this data is parsed, the distance values are incremented to reflect the hop by which the routes were received, and the routes contained are compared against all exisiting routes in the node's routing table. After compairsion, the node either, adds the route to its table, updates an existing route with a new metric or better nextHop, or drops the route and does nothing because it already has a better route or the route refers to the nodes local address.
 
-Dues to limited packet size (240 bytes of data), a routing table packet is limited to 30 routes (8 bytes/route). After discovering more than 30 routes, a node needs to send multiple packets to share its entire routing table. Rather than assuming that neighboring nodes can receive sequential packet and append them to one another, we assume the worst-case scenario of a lossy network and instead send a random assortment of 30 routes at a time. This way, it is less likely neighboring node will completely miss the existence of a route because of a poor quality link to the transmitting node (e.g. what if the neighboring node is missing every other third packet? then it might miss the entire last third of the transmitting node's routing table). 
+TODO: Dues to limited packet size (240 bytes of data), a routing table packet is limited to 40 routes (6 bytes/route). After discovering more than 40 routes, a node needs to send multiple packets to share its entire routing table. Rather than assuming that neighboring nodes can receive sequential packet and append them to one another, we assume the worst-case scenario of a lossy network and instead send a random assortment of 40 routes at a time. This way, it is less likely neighboring node will completely miss the existence of a route because of a poor quality link to the transmitting node (e.g. what if the neighboring node is missing every other third packet? then it might miss the entire last third of the transmitting node's routing table). 
 
 ## Metrics
 In order to avoid over using air space (exceeding duty cycle), the routing protocol is built into normal packet structure. This way every packet can be used to update the routing table and route metrics. If a node reaches a timeout period, based on acceptable duty cycle, without transmitting it should transmit a "hello, I'm alive" packet, so other nodes do not drop it from their routing table.
@@ -195,14 +218,11 @@ where,
 This way the routing metrics are recursviely calculated as a average without node X knowing the metric of every link between Y and Z.
 
 # Node States
-When a node first joins a LoRa mesh network it must go through a number of steps before it can begin routing. 
-
-## Discovery
-During the discovery phase, a node transmits hello packets to introduce itself to its neighbors and listens for other packets being sent in its range so it can discover its neighbors and add them to its neighbor and routing tables. After a set timeout or some minimum number of neighbors is discovered a node can enter the learning phase. 
+A disaster radio node can be said to be in a constant state of simulatenous learning and forwarding. WHen a node joins a LoRa mesh network it can begin sending messages to it's neighbors immeadiately, but it has to wait to hear messages sent to nodes more than 1 hop away before it can begin routing outside of it's immediate neighbors.  
 
 ## Learning 
-During the learning phase a node shares its routing table with its neighbors and listens for routing packets being sent from neighbors. It then parses the routing packets as described above and updates its routing table accordingly. This way it learns about the neighbors of its neighbors, i.e. nodes that are multiple hops away.
-The learning phase is arguably never complete, as new nodes could appear at any moment, however, after a certain point, a node should have enough routes to begin routing packets and therefore enter the forwarding state
+While learning, a node either listens for packets from or intended for other nodes (in reactive routing) or listens for routing table packets from its neighbors (in proactive routing).  
+The learning phase is arguably never complete, as new nodes could appear at any moment, however, after a certain point, a node should have enough routes to begin routing packets outside of it's neighbors and therefore enter the forwarding state
 
 After learning phase has reached an adequate point, a routing table may look like so,
 ```
@@ -223,7 +243,7 @@ Routing table example:
 ```
 
 ## Forwarding
-In the forwarding state, a node has discovered enough neighbors and learned enough about the network to be considered a good route by some number of (at least one) neighboring node(s). This should be consider the normal operating state of a disaster radio node, as it can now be used to send addressed message and retransmit messages addressed to nodes for which it has routes.
+In the forwarding state, a node has discovered enough neighbors and learned enough about the network to be considered a good route by some (at least one) of its neighboring node(s). This should be consider the normal operating state of a disaster radio node, as it can now be used to send addressed message and retransmit messages addressed to nodes for which it has routes.
 
 ## Convergence 
 Convergence implies that every node has knowledge of a route to every other node in the network.  
@@ -246,6 +266,8 @@ converegence(15) = (0.2 + 10) * (7) * 2 = 142.8s
 
 ```
 
+TODO: Add duty cycle description
+
 # Routed Packets 
 After entering a forwarding state (ideally once the network has converged), routed packets can be formed by adding the destination address as the first four bytes of the datagram.   
 
@@ -253,13 +275,13 @@ Packets must be given an intended destination by a Layer 3 application. For exam
 
 A datagram is formed like so,
 
-Byte 11 to 14   |   Byte 15   |   Byte 16 - 256                
+Byte 17 to 20   |   Byte 21   |   Byte 22 - 255                
 ----------------|-------------|----------------
 destination     |    type     |    message 
 
-The originating node checks their routing table and finds the `entry` which matches the datagram's `destination` and then creates a LL2 packet the corresponding `nextHop` in the packet header. This header then encapsulates the orginal datagram, preserving the destination, type, and message. 
+The originating node checks their routing table and finds the `entry` which matches the datagram's `destination` and then creates a LL2 packet with the corresponding `nextHop` as the receiver in the packet header. This header is then prepended to the orginal datagram, preserving the destination, type, and message. 
 
-When this packet is received by neighboring nodes, they check if the nextHop specified matches their local address. If it does not match, the packet is dropped. If the nextHop does match their local address, they decrement the `ttl` in the header and then check their routing table to find the nextHop for the packet and replace their local address in the original packet with the nextHop from their routing table. The message is then pushed on to buffer and queued to be transmitted.  
+When this packet is received by neighboring nodes, they check if the nextHop specified matches their local address. If it does not match, the packet is dropped. If the nextHop does match their local address, they decrement the `ttl` and increment the `hopCount` in the header and then check their routing table to find the nextHop for the packet and replace their local address in the original packet with the nextHop from their routing table. The message is then pushed on to buffer and queued to be transmitted.  
 
 ## Route selection
 Route selection is done on node-by-node basis, there is no intention to implement source-specific routing. Each node maintains only possible routes with lowest distance to a destination in it routing table. When a node receives a routed packet that it is intended to retransmit, it will refer to it's routing table find the best nextHop. By default, a node will select the nextHop that gives the lowest distance route. 
